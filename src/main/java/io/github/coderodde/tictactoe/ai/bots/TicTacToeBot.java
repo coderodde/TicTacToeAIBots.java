@@ -5,7 +5,8 @@ package io.github.coderodde.tictactoe.ai.bots;
  */
 public sealed interface TicTacToeBot permits AlphaBetaPruningBot,
                                              MinimaxBot,
-                                             NegaScoutBot {
+                                             NegaScoutBot,
+                                             PVSBot {
 
     /**
      * Returns the next move starting from {@code board}.

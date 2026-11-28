@@ -6,6 +6,7 @@ import io.github.coderodde.statistics.run.SignificanceLevel;
 import io.github.coderodde.tictactoe.ai.bots.AlphaBetaPruningBot;
 import io.github.coderodde.tictactoe.ai.bots.MinimaxBot;
 import io.github.coderodde.tictactoe.ai.bots.NegaScoutBot;
+import io.github.coderodde.tictactoe.ai.bots.PVSBot;
 import io.github.coderodde.tictactoe.ai.bots.TicTacToeBot;
 
 /**
@@ -22,6 +23,7 @@ public final class Benchmark {
         new MinimaxBot(),
         new AlphaBetaPruningBot(),
         new NegaScoutBot(),
+        new PVSBot(),
     };
     
     public static void main(String[] args) {

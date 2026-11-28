@@ -1,6 +1,7 @@
 package io.github.coderodde.tictactoe.ai.bots;
 
 import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
+import static io.github.coderodde.tictactoe.ai.bots.Misc.getDepth;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.invert;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 import static io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard.N;
@@ -147,19 +148,5 @@ public final class NegaScoutBot implements TicTacToeBot {
         }
         
         return best;
-    }
-    
-    private static int getDepth(TicTacToeBoard board) {
-        int emptyCount = 0;
-        
-        for (int y = 0; y < N; ++y) {
-            for (int x = 0; x < N; ++x) {
-                if (board.get(x, y) == NONE) {
-                    ++emptyCount;
-                }
-            }
-        }
-        
-        return emptyCount;
     }
 }
