@@ -5,6 +5,7 @@ package io.github.coderodde.tictactoe.ai.bots;
  */
 public sealed interface TicTacToeBot permits AlphaBetaPruningBot,
                                              MinimaxBot,
+                                             MTDfBot,
                                              NegaScoutBot,
                                              PVSBot {
 
