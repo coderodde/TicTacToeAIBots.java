@@ -2,6 +2,7 @@ package io.github.coderodde.tictactoe.ai.bots;
 
 import static io.github.coderodde.tictactoe.ai.bots.Misc.DEPTH;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
+import static io.github.coderodde.tictactoe.ai.bots.Misc.evaluate;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
@@ -9,7 +10,7 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 /**
  * Provides the Alpha-beta pruning implementation of the Tic Tac Toe bot.
  */
-public final class AlphaBetaPruningAIBot implements TicTacToeAIBot {
+public final class AlphaBetaPruningBot implements TicTacToeBot {
     
     @Override
     public String getAlgorithmName() {
@@ -153,11 +154,5 @@ public final class AlphaBetaPruningAIBot implements TicTacToeAIBot {
             
             return hasLegalMove ? value : 0;
         }
-    }
-    
-    private int evaluate(int depth, PlayerType playerType) {
-        return playerType == X 
-                ? depth + 10
-                : depth - 10;
     }
 }

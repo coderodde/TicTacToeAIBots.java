@@ -3,9 +3,9 @@ package io.github.coderodde.tictactoe.ai.bots.benchmark;
 import io.github.coderodde.statistics.run.BenchmarkRunner;
 import io.github.coderodde.statistics.run.BenchmarkSummary;
 import io.github.coderodde.statistics.run.SignificanceLevel;
-import io.github.coderodde.tictactoe.ai.bots.AlphaBetaPruningAIBot;
-import io.github.coderodde.tictactoe.ai.bots.MinimaxAIBot;
-import io.github.coderodde.tictactoe.ai.bots.TicTacToeAIBot;
+import io.github.coderodde.tictactoe.ai.bots.AlphaBetaPruningBot;
+import io.github.coderodde.tictactoe.ai.bots.MinimaxBot;
+import io.github.coderodde.tictactoe.ai.bots.TicTacToeBot;
 
 /**
  *
@@ -17,14 +17,15 @@ public final class Benchmark {
     private static final SignificanceLevel SIGNIFICANCE_LEVEL = 
                      new SignificanceLevel(SIGNIFICANCE_LEVEL_VALUE);
     
-    private static final TicTacToeAIBot[] BOTS = {
-        new MinimaxAIBot(),
-        new AlphaBetaPruningAIBot(),
+    private static final TicTacToeBot[] BOTS = {
+        new MinimaxBot(),
+        new AlphaBetaPruningBot(),
     };
     
     public static void main(String[] args) {
         BenchmarkRunner[] benchmarkRunners = createBenchmarkRunners();
-        Runnable[] benchmarkRunnables      = createBenchmarkRunnables();
+        AIBotBenchmarkRunnable[] benchmarkRunnables = 
+            createBenchmarkRunnables();
         
         for (int botIndex = 0; botIndex < BOTS.length; ++botIndex) {
             benchmarkRunners[botIndex].measure(benchmarkRunnables[botIndex],
@@ -32,6 +33,10 @@ public final class Benchmark {
         }
         
         printSummaries(benchmarkRunners);
+        
+        System.out.println(
+            "AI bots produce the same game: %b."
+                .formatted(gameHistoriesAreSame(benchmarkRunnables)));
     }
     
     private static BenchmarkRunner[] createBenchmarkRunners() {
@@ -44,8 +49,9 @@ public final class Benchmark {
         return runners;
     }
     
-    private static Runnable[] createBenchmarkRunnables() {
-        Runnable[] runnables = new Runnable[BOTS.length];
+    private static AIBotBenchmarkRunnable[] createBenchmarkRunnables() {
+        AIBotBenchmarkRunnable[] runnables = 
+            new AIBotBenchmarkRunnable[BOTS.length];
         
         for (int i = 0; i < runnables.length; ++i) {
             runnables[i] = new AIBotBenchmarkRunnable(BOTS[i]);
@@ -57,7 +63,7 @@ public final class Benchmark {
     private static int getLongestAlgorithmName() {
         int longestNameLength = 0;
         
-        for (TicTacToeAIBot bot : BOTS) {
+        for (TicTacToeBot bot : BOTS) {
             longestNameLength = Math.max(longestNameLength, 
                                          bot.getAlgorithmName().length());
         }
@@ -71,12 +77,31 @@ public final class Benchmark {
         String format = "%%%ds: %%s".formatted(algorithmNameLength);
         
         for (int i = 0; i < benchmarkRunners.length; ++i) {
-            TicTacToeAIBot bot       = BOTS[i];
+            TicTacToeBot bot       = BOTS[i];
             
             BenchmarkSummary summary = 
                 benchmarkRunners[i].getBenchmarkSummary();
             
             System.out.println(format.formatted(bot.getAlgorithmName(), summary));
         }
+    }
+    
+    private static boolean gameHistoriesAreSame(
+        AIBotBenchmarkRunnable[] benchmarkRunnables) {
+        
+        if (benchmarkRunnables.length < 2) {
+            throw new IllegalArgumentException("Nothing to compare.");
+        }
+        
+        for (int i = 0; i < benchmarkRunnables.length - 1; ++i) {
+            AIBotBenchmarkRunnable runnable1 = benchmarkRunnables[i];
+            AIBotBenchmarkRunnable runnable2 = benchmarkRunnables[i + 1];
+            
+            if (!runnable1.getHistory().equals(runnable2.getHistory())) {
+                return false;
+            }
+        }
+        
+        return true;
     }
 }

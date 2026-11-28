@@ -3,21 +3,22 @@ package io.github.coderodde.tictactoe.ai.bots.benchmark;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.invert;
 import io.github.coderodde.tictactoe.ai.bots.PlayerType;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
-import io.github.coderodde.tictactoe.ai.bots.TicTacToeAIBot;
 import io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard;
 import static io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard.N;
 import java.util.ArrayList;
 import java.util.List;
+import io.github.coderodde.tictactoe.ai.bots.TicTacToeBot;
+import java.util.Collections;
 
 /**
  * Implements the runnable for the benchmarking a particular AI bot.
  */
 final class AIBotBenchmarkRunnable implements Runnable {
     
-    private final TicTacToeAIBot bot;
+    private final TicTacToeBot bot;
     private final List<TicTacToeBoard> gameHistory = new ArrayList<>(N * N);
     
-    AIBotBenchmarkRunnable(TicTacToeAIBot bot) {
+    AIBotBenchmarkRunnable(TicTacToeBot bot) {
         this.bot = bot;
     }
 
@@ -43,5 +44,9 @@ final class AIBotBenchmarkRunnable implements Runnable {
             
             player = invert(player);
         }
+    }
+    
+    public List<TicTacToeBoard> getHistory() {
+        return Collections.unmodifiableList(gameHistory);
     }
 }

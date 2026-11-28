@@ -3,8 +3,8 @@ package io.github.coderodde.tictactoe.ai.bots;
 /**
  * Specifies the API for the state movement algorithms.
  */
-public sealed interface TicTacToeAIBot permits AlphaBetaPruningAIBot,
-                                               MinimaxAIBot {
+public sealed interface TicTacToeBot permits AlphaBetaPruningBot,
+                                             MinimaxBot {
 
     /**
      * Returns the next move starting from {@code board}.

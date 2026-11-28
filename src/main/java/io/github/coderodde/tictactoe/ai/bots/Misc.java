@@ -34,4 +34,10 @@ public final class Misc {
     public static PlayerType invert(PlayerType type) {
         return type == X ? O : X;
     }
+    
+    public static int evaluate(int depth, PlayerType playerType) {
+        return playerType == X 
+                ? depth + 10
+                : depth - 10;
+    }
 }

@@ -2,6 +2,7 @@ package io.github.coderodde.tictactoe.ai.bots;
 
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
+import java.util.Arrays;
 
 /**
  *
@@ -42,6 +43,12 @@ public final class TicTacToeBoard {
                 grid[y][x] = other.grid[y][x];
             }
         }
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof TicTacToeBoard other
+               && Arrays.deepEquals(grid, other.grid);
     }
     
     public boolean isFull() {
