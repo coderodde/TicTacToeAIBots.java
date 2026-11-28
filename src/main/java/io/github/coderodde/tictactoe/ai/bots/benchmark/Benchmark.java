@@ -1,75 +1,82 @@
 package io.github.coderodde.tictactoe.ai.bots.benchmark;
 
+import io.github.coderodde.statistics.run.BenchmarkRunner;
+import io.github.coderodde.statistics.run.BenchmarkSummary;
+import io.github.coderodde.statistics.run.SignificanceLevel;
 import io.github.coderodde.tictactoe.ai.bots.AlphaBetaPruningAIBot;
 import io.github.coderodde.tictactoe.ai.bots.MinimaxAIBot;
-import io.github.coderodde.tictactoe.ai.bots.PlayerType;
-import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
-import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
-import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 import io.github.coderodde.tictactoe.ai.bots.TicTacToeAIBot;
-import io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard;
-import static io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard.N;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  *
  */
 public final class Benchmark {
     
+    private static final int BENCHMARK_ITERATIONS = 10;
+    private static final double SIGNIFICANCE_LEVEL_VALUE = 0.01;
+    private static final SignificanceLevel SIGNIFICANCE_LEVEL = 
+                     new SignificanceLevel(SIGNIFICANCE_LEVEL_VALUE);
+    
+    private static final TicTacToeAIBot[] BOTS = {
+        new MinimaxAIBot(),
+        new AlphaBetaPruningAIBot(),
+    };
+    
     public static void main(String[] args) {
-        List<TicTacToeBoard> gameHistory = new ArrayList<>(N * N);
-        TicTacToeBoard board     = new TicTacToeBoard();
-        TicTacToeAIBot alphaBeta = new MinimaxAIBot();
-//        TicTacToeAIBot alphaBeta = new AlphaBetaPruningAIBot();
-        PlayerType player        = X;
+        BenchmarkRunner[] benchmarkRunners = createBenchmarkRunners();
+        Runnable[] benchmarkRunnables      = createBenchmarkRunnables();
         
-        long startTime = System.nanoTime();
-        
-        while (true) {
-            gameHistory.add(board);
-            
-            if (board.isFull()) {
-                break;
-            }
-            
-            board = alphaBeta.search(board, player);
-            
-            if (board == null) {
-                break;
-            }
-            
-            player = invert(player);
+        for (int botIndex = 0; botIndex < BOTS.length; ++botIndex) {
+            benchmarkRunners[botIndex].measure(benchmarkRunnables[botIndex],
+                                               BENCHMARK_ITERATIONS);
         }
         
-        long duration = System.nanoTime() - startTime;
+        printSummaries(benchmarkRunners);
+    }
+    
+    private static BenchmarkRunner[] createBenchmarkRunners() {
+        BenchmarkRunner[] runners = new BenchmarkRunner[BOTS.length];
         
-        for (TicTacToeBoard state : gameHistory) {
-            System.out.println(state);
-            System.out.println();
+        for (int i = 0; i < runners.length; ++i) {
+            runners[i] = new BenchmarkRunner(SIGNIFICANCE_LEVEL);
         }
         
-        System.out.println("Winner: " + winnerText(board.checkVictory()));
-        System.out.println("Duration: " + duration + " ns.");
+        return runners;
     }
     
-    private static PlayerType invert(PlayerType player) {
-        return player == X ? O : X;
+    private static Runnable[] createBenchmarkRunnables() {
+        Runnable[] runnables = new Runnable[BOTS.length];
+        
+        for (int i = 0; i < runnables.length; ++i) {
+            runnables[i] = new AIBotBenchmarkRunnable(BOTS[i]);
+        }
+        
+        return runnables;
     }
     
-    private static String winnerText(PlayerType type) {
-        switch (type) {
-            case X:
-                return "X won.";
-                
-            case O:
-                return "O woan.";
-                
-            case NONE:
-                return "It's a tie.";
-                
-            default:
-                throw new IllegalArgumentException("Should not throw this.");
+    private static int getLongestAlgorithmName() {
+        int longestNameLength = 0;
+        
+        for (TicTacToeAIBot bot : BOTS) {
+            longestNameLength = Math.max(longestNameLength, 
+                                         bot.getAlgorithmName().length());
+        }
+        
+        return longestNameLength;
+    }
+
+    private static void printSummaries(BenchmarkRunner[] benchmarkRunners) {
+        int algorithmNameLength = getLongestAlgorithmName();
+        
+        String format = "%%%ds: %%s".formatted(algorithmNameLength);
+        
+        for (int i = 0; i < benchmarkRunners.length; ++i) {
+            TicTacToeAIBot bot       = BOTS[i];
+            
+            BenchmarkSummary summary = 
+                benchmarkRunners[i].getBenchmarkSummary();
+            
+            System.out.println(format.formatted(bot.getAlgorithmName(), summary));
         }
     }
 }

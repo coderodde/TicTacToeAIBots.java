@@ -1,0 +1,47 @@
+package io.github.coderodde.tictactoe.ai.bots.benchmark;
+
+import static io.github.coderodde.tictactoe.ai.bots.Misc.invert;
+import io.github.coderodde.tictactoe.ai.bots.PlayerType;
+import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
+import io.github.coderodde.tictactoe.ai.bots.TicTacToeAIBot;
+import io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard;
+import static io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard.N;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implements the runnable for the benchmarking a particular AI bot.
+ */
+final class AIBotBenchmarkRunnable implements Runnable {
+    
+    private final TicTacToeAIBot bot;
+    private final List<TicTacToeBoard> gameHistory = new ArrayList<>(N * N);
+    
+    AIBotBenchmarkRunnable(TicTacToeAIBot bot) {
+        this.bot = bot;
+    }
+
+    @Override
+    public void run() {
+        gameHistory.clear();
+        
+        TicTacToeBoard board = new TicTacToeBoard();
+        PlayerType player    = X;
+        
+        while (true) {
+            gameHistory.add(board);
+            
+            if (board.isFull()) {
+                break;
+            }
+            
+            board = bot.search(board, player);
+            
+            if (board == null) {
+                break;
+            }
+            
+            player = invert(player);
+        }
+    }
+}

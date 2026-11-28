@@ -5,9 +5,18 @@
     <artifactId>TicTacToeAIBots.java</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
+    
+    <dependencies>
+        <dependency>
+            <groupId>io.github.coderodde.statistics.run</groupId>
+            <artifactId>RunStatistics.java</artifactId>
+            <version>2.0.0</version>
+        </dependency>
+    </dependencies>
+    
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
-        <exec.mainClass>io.github.coderodde.tictactoe.ai.bots.TicTacToeAIBot</exec.mainClass>
+        <exec.mainClass>io.github.coderodde.tictactoe.ai.bots.benchmark.Benchmark</exec.mainClass>
     </properties>
 </project>

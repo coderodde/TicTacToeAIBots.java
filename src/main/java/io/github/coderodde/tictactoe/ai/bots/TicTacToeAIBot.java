@@ -15,4 +15,11 @@ public sealed interface TicTacToeAIBot permits AlphaBetaPruningAIBot,
      * @return the next most optimal move. 
      */
     public TicTacToeBoard search(TicTacToeBoard board, PlayerType playerType);
+    
+    /**
+     * Returns the human-readable name of this algorithm.
+     * 
+     * @return the name of this algorithm.
+     */
+    public String getAlgorithmName();
 }

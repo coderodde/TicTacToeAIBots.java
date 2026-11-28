@@ -1,5 +1,7 @@
 package io.github.coderodde.tictactoe.ai.bots;
 
+import static io.github.coderodde.tictactoe.ai.bots.Misc.DEPTH;
+import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
@@ -8,23 +10,10 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
  * Provides the Alpha-beta pruning implementation of the Tic Tac Toe bot.
  */
 public final class AlphaBetaPruningAIBot implements TicTacToeAIBot {
-
-    private static final int DEPTH = 9;
     
-    private static final int[][] MOVE_ORDER = {
-        {1, 1},
-        {0, 0},
-        {2, 0},
-        {0, 2},
-        {2, 2},
-        {1, 0},
-        {0, 1},
-        {2, 1},
-        {1, 2},
-    };
-    
-    public AlphaBetaPruningAIBot() {
-        
+    @Override
+    public String getAlgorithmName() {
+        return "Alpha-beta pruning";
     }
     
     @Override
