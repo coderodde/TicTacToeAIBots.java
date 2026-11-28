@@ -5,10 +5,11 @@ import io.github.coderodde.statistics.run.BenchmarkSummary;
 import io.github.coderodde.statistics.run.SignificanceLevel;
 import io.github.coderodde.tictactoe.ai.bots.AlphaBetaPruningBot;
 import io.github.coderodde.tictactoe.ai.bots.MinimaxBot;
+import io.github.coderodde.tictactoe.ai.bots.NegaScoutBot;
 import io.github.coderodde.tictactoe.ai.bots.TicTacToeBot;
 
 /**
- *
+ * This class runs a benchmark over all implemented Tic Tac Toe AI bots.
  */
 public final class Benchmark {
     
@@ -20,9 +21,32 @@ public final class Benchmark {
     private static final TicTacToeBot[] BOTS = {
         new MinimaxBot(),
         new AlphaBetaPruningBot(),
+        new NegaScoutBot(),
     };
     
     public static void main(String[] args) {
+        warmup();
+        benchmark();
+    }
+    
+    private static void warmup() {
+        System.out.println("Warming up...");
+        
+        long startTime = System.currentTimeMillis();
+        
+        benchmarkImpl(false);
+        
+        long duration = System.currentTimeMillis() - startTime;
+        
+        System.out.println(
+            "Warming up done in %d milliseconds!".formatted(duration));
+    }
+    
+    private static void benchmark() {
+        benchmarkImpl(true);
+    }
+    
+    private static void benchmarkImpl(boolean doPrint) {
         BenchmarkRunner[] benchmarkRunners = createBenchmarkRunners();
         AIBotBenchmarkRunnable[] benchmarkRunnables = 
             createBenchmarkRunnables();
@@ -32,11 +56,13 @@ public final class Benchmark {
                                                BENCHMARK_ITERATIONS);
         }
         
-        printSummaries(benchmarkRunners);
-        
-        System.out.println(
-            "AI bots produce the same game: %b."
-                .formatted(gameHistoriesAreSame(benchmarkRunnables)));
+        if (doPrint) {
+            printSummaries(benchmarkRunners);
+            
+            System.out.println(
+                "AI bots produce the same game: %b."
+                    .formatted(gameHistoriesAreSame(benchmarkRunnables)));
+        }
     }
     
     private static BenchmarkRunner[] createBenchmarkRunners() {

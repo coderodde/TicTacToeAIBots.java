@@ -15,6 +15,8 @@ import java.util.Collections;
  */
 final class AIBotBenchmarkRunnable implements Runnable {
     
+    private static final int REPEATS = 5;
+    
     private final TicTacToeBot bot;
     private final List<TicTacToeBoard> gameHistory = new ArrayList<>(N * N);
     
@@ -24,25 +26,27 @@ final class AIBotBenchmarkRunnable implements Runnable {
 
     @Override
     public void run() {
-        gameHistory.clear();
-        
-        TicTacToeBoard board = new TicTacToeBoard();
-        PlayerType player    = X;
-        
-        while (true) {
-            gameHistory.add(board);
-            
-            if (board.isFull()) {
-                break;
+        for (int i = 0; i < REPEATS; ++i) {
+            gameHistory.clear();
+
+            TicTacToeBoard board = new TicTacToeBoard();
+            PlayerType player    = X;
+
+            while (true) {
+                gameHistory.add(board);
+
+                if (board.isFull()) {
+                    break;
+                }
+
+                board = bot.search(board, player);
+
+                if (board == null) {
+                    break;
+                }
+
+                player = invert(player);
             }
-            
-            board = bot.search(board, player);
-            
-            if (board == null) {
-                break;
-            }
-            
-            player = invert(player);
         }
     }
     
