@@ -1,8 +1,8 @@
 package io.github.coderodde.tictactoe.ai.bots;
 
-import static io.github.coderodde.tictactoe.ai.bots.Misc.DEPTH;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.evaluate;
+import static io.github.coderodde.tictactoe.ai.bots.Misc.getDepth;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
@@ -21,9 +21,11 @@ public final class AlphaBetaPruningBot implements TicTacToeBot {
     public TicTacToeBoard search(TicTacToeBoard board, 
                                  PlayerType playerType) {
         
-        if (board.checkVictory() != NONE) {
-            return null;
+        if (board.checkVictory() != NONE || board.isFull()) {
+            return null; // Cannot advance, signal by returning 'null'.
         }
+        
+        int depth = getDepth(board);
         
         TicTacToeBoard bestMoveState = null;
         
@@ -47,7 +49,7 @@ public final class AlphaBetaPruningBot implements TicTacToeBot {
             board.set(x, y, playerType);
 
             int value = alphaBetaImpl(board, 
-                                      DEPTH - 1,
+                                      depth - 1,
                                       alpha,
                                       beta,
                                       opponent);

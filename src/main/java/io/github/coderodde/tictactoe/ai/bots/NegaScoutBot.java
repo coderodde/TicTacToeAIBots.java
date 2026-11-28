@@ -4,7 +4,6 @@ import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.getDepth;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.invert;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
-import static io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard.N;
 
 /**
  * 
