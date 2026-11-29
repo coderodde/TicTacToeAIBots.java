@@ -4,6 +4,7 @@ package io.github.coderodde.tictactoe.ai.bots;
  * Specifies the API for the state movement algorithms.
  */
 public sealed interface TicTacToeBot permits AlphaBetaPruningBot,
+                                             AlphaBetaSSSStarBot,
                                              MinimaxBot,
                                              MTDfBot,
                                              NegaScoutBot,
