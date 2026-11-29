@@ -18,6 +18,7 @@ final class AIBotBenchmarkRunnable implements Runnable {
     
     private static final int REPEATS = 5;
     
+    private Result firstRunResult;
     private final AbstractTicTacToeBot bot;
     private final List<TicTacToeBoard> gameHistory = new ArrayList<>(N * N);
     
@@ -27,6 +28,8 @@ final class AIBotBenchmarkRunnable implements Runnable {
 
     @Override
     public void run() {
+        boolean firstIteration = true;
+        
         for (int i = 0; i < REPEATS; ++i) {
             gameHistory.clear();
 
@@ -42,6 +45,11 @@ final class AIBotBenchmarkRunnable implements Runnable {
 
                 Result result = bot.search(board, player);
                 board         = result.board();
+                
+                if (firstIteration) {
+                    firstIteration = false;
+                    firstRunResult = result;
+                }
 
                 if (board == null) {
                     break;
@@ -54,5 +62,9 @@ final class AIBotBenchmarkRunnable implements Runnable {
     
     public List<TicTacToeBoard> getHistory() {
         return Collections.unmodifiableList(gameHistory);
+    }
+    
+    public Result getFirstRunResult() {
+        return firstRunResult;
     }
 }

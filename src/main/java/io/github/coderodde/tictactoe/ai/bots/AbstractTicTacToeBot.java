@@ -31,7 +31,7 @@ public abstract class AbstractTicTacToeBot {
      * the number of game tree node expansions in the search process.
      */
     public static final record Result(TicTacToeBoard board, 
-                                      int numberOfExpansitions,
+                                      int numberOfExpansions,
                                       int numberOfLeaves) {}
     
     protected void initCounters() {

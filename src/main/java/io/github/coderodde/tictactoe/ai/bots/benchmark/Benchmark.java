@@ -11,6 +11,7 @@ import io.github.coderodde.tictactoe.ai.bots.NegaScoutBot;
 import io.github.coderodde.tictactoe.ai.bots.PVSBot;
 import io.github.coderodde.tictactoe.ai.bots.SSSStarBot;
 import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot;
+import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot.Result;
 
 /**
  * This class runs a benchmark over all implemented Tic Tac Toe AI bots.
@@ -65,11 +66,19 @@ public final class Benchmark {
         }
         
         if (doPrint) {
+            
+            System.out.println("=== Running time statistics ===");
+            
             printSummaries(benchmarkRunners);
             
             System.out.println(
                 "AI bots produce the same game: %b."
                     .formatted(gameHistoriesAreSame(benchmarkRunnables)));
+            
+            System.out.println();
+            System.out.println("=== Search statistics ===");
+            
+            printSearchStatistics(benchmarkRunnables);
         }
     }
     
@@ -94,7 +103,7 @@ public final class Benchmark {
         return runnables;
     }
     
-    private static int getLongestAlgorithmName() {
+    private static int getLongestAlgorithmNameLength() {
         int longestNameLength = 0;
         
         for (AbstractTicTacToeBot bot : BOTS) {
@@ -106,9 +115,7 @@ public final class Benchmark {
     }
 
     private static void printSummaries(BenchmarkRunner[] benchmarkRunners) {
-        int algorithmNameLength = getLongestAlgorithmName();
-        
-        String format = "%%%ds: %%s".formatted(algorithmNameLength);
+        String format = getAlgorithmNameFormatString();
         
         for (int i = 0; i < benchmarkRunners.length; ++i) {
             AbstractTicTacToeBot bot       = BOTS[i];
@@ -137,5 +144,72 @@ public final class Benchmark {
         }
         
         return true;
+    }
+    
+    private static String getAlgorithmNameFormatString() {
+        int algorithmNameLength = getLongestAlgorithmNameLength();
+        
+        return "%%%ds: %%s".formatted(algorithmNameLength);
+    }
+    
+    private static void 
+            printSearchStatistics(AIBotBenchmarkRunnable[] runnables) {
+                
+                // TODO: REFACTOR.
+        int maxAlgorithmNameLength = getLongestAlgorithmNameLength();
+        int maxExpansionsCount     = getIntStringLength(
+                                        getMaximumExpansionsCount(runnables));
+        
+        int maxLeavesCount         = getIntStringLength(
+                                        getMaximumLeavesCount(runnables));
+        String format = "%" 
+                      + maxAlgorithmNameLength 
+                      + "s: expansions: %" 
+                      + maxExpansionsCount
+                      + "d, leaves: %"
+                      + maxLeavesCount 
+                      + "d";
+        
+        for (int i = 0; i < BOTS.length; ++i) {
+            AbstractTicTacToeBot bot = BOTS[i];
+            
+            Result result = runnables[i].getFirstRunResult();
+            
+            System.out.println(
+                format.formatted(
+                    bot.getAlgorithmName(), 
+                    result.numberOfLeaves(), 
+                    result.numberOfExpansions()));
+        }
+    }
+            
+    private static int 
+        getMaximumLeavesCount(AIBotBenchmarkRunnable[] runnables) {
+        
+        int count = 0;
+        
+        for (AIBotBenchmarkRunnable runnable : runnables) {
+            count = Math.max(count, runnable.getFirstRunResult()
+                                            .numberOfLeaves());
+        }
+        
+        return count;
+    }
+            
+    private static int 
+        getMaximumExpansionsCount(AIBotBenchmarkRunnable[] runnables) {
+        
+        int count = 0;
+        
+        for (AIBotBenchmarkRunnable runnable : runnables) {
+            count = Math.max(count, runnable.getFirstRunResult()
+                                            .numberOfExpansions());
+        }
+        
+        return count;
+    }
+        
+    private static int getIntStringLength(int i) {
+        return Integer.toString(i).length();
     }
 }
