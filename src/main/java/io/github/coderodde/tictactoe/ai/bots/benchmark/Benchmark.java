@@ -10,7 +10,7 @@ import io.github.coderodde.tictactoe.ai.bots.MinimaxBot;
 import io.github.coderodde.tictactoe.ai.bots.NegaScoutBot;
 import io.github.coderodde.tictactoe.ai.bots.PVSBot;
 import io.github.coderodde.tictactoe.ai.bots.SSSStarBot;
-import io.github.coderodde.tictactoe.ai.bots.TicTacToeBot;
+import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot;
 
 /**
  * This class runs a benchmark over all implemented Tic Tac Toe AI bots.
@@ -22,7 +22,7 @@ public final class Benchmark {
     private static final SignificanceLevel SIGNIFICANCE_LEVEL = 
                      new SignificanceLevel(SIGNIFICANCE_LEVEL_VALUE);
     
-    private static final TicTacToeBot[] BOTS = {
+    private static final AbstractTicTacToeBot[] BOTS = {
         new MinimaxBot(),
         new AlphaBetaPruningBot(),
         new NegaScoutBot(),
@@ -97,7 +97,7 @@ public final class Benchmark {
     private static int getLongestAlgorithmName() {
         int longestNameLength = 0;
         
-        for (TicTacToeBot bot : BOTS) {
+        for (AbstractTicTacToeBot bot : BOTS) {
             longestNameLength = Math.max(longestNameLength, 
                                          bot.getAlgorithmName().length());
         }
@@ -111,7 +111,7 @@ public final class Benchmark {
         String format = "%%%ds: %%s".formatted(algorithmNameLength);
         
         for (int i = 0; i < benchmarkRunners.length; ++i) {
-            TicTacToeBot bot       = BOTS[i];
+            AbstractTicTacToeBot bot       = BOTS[i];
             
             BenchmarkSummary summary = 
                 benchmarkRunners[i].getBenchmarkSummary();

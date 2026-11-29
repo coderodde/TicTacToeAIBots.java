@@ -12,7 +12,7 @@ import java.util.PriorityQueue;
 /**
  * 
  */
-public final class SSSStarBot implements TicTacToeBot {
+public final class SSSStarBot extends AbstractTicTacToeBot {
     
     private static final int INF = Integer.MAX_VALUE;
 
@@ -27,10 +27,12 @@ public final class SSSStarBot implements TicTacToeBot {
     }
     
     @Override
-    public TicTacToeBoard search(TicTacToeBoard board, PlayerType playerType) {
+    public Result search(TicTacToeBoard board,
+                         PlayerType playerType) {
         
         if (board.checkVictory() != NONE || board.isFull()) {
-            return null;
+            ++numberOfLeaves;
+            return wrapResults(null);
         }
         
         Node root = new Node(new TicTacToeBoard(board),
@@ -48,7 +50,7 @@ public final class SSSStarBot implements TicTacToeBot {
                 "SSS* did not find an optimal move.");
         }
         
-        return root.bestChild.board;
+        return wrapResults(root.bestChild.board);
     }
     
     private int sssStar(Node root,
@@ -135,10 +137,12 @@ public final class SSSStarBot implements TicTacToeBot {
             "OPEN exhausted before solving the root.");
     }
     
-    private static void generateChildren(Node node) {
+    private void generateChildren(Node node) {
         if (node.children != null) {
             return;
         }
+        
+        ++numberOfExpansions;
         
         node.children = new ArrayList<>(node.depth);
         
@@ -193,9 +197,12 @@ public final class SSSStarBot implements TicTacToeBot {
         return (node.path & mask) == ancestor.path;
     }
     
-    private static int evaluate(Node node,
-                                PlayerType winner,
-                                PlayerType maximizingPlayer) {
+    private int evaluate(Node node,
+                         PlayerType winner,
+                         PlayerType maximizingPlayer) {
+        
+        ++numberOfLeaves;
+        
         if (winner == NONE) {
             return 0;
         }

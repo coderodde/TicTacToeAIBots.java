@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  *
  */
-public final class AlphaBetaSSSStarBot implements TicTacToeBot {
+public final class AlphaBetaSSSStarBot extends AbstractTicTacToeBot {
     
     private static final int INF = Integer.MAX_VALUE;
 
@@ -26,11 +26,12 @@ public final class AlphaBetaSSSStarBot implements TicTacToeBot {
     }
     
     @Override
-    public TicTacToeBoard search(TicTacToeBoard board, 
-                                 PlayerType playerType) {
+    public Result search(TicTacToeBoard board,
+                         PlayerType playerType) {
         
         if (board.checkVictory() != NONE || board.isFull()) {
-            return null;
+            ++numberOfLeaves;
+            return wrapResults(null);
         }
         
         transpositionTable.clear();
@@ -41,10 +42,10 @@ public final class AlphaBetaSSSStarBot implements TicTacToeBot {
                                      depth,
                                      playerType);
         
-        return findBestMove(board,
-                            depth,
-                            value,
-                            playerType);
+        return wrapResults(findBestMove(board,
+                                        depth,
+                                        value,
+                                        playerType));
     }
     
     private int alphaBetaSSSStar(TicTacToeBoard board,
@@ -117,6 +118,8 @@ public final class AlphaBetaSSSStarBot implements TicTacToeBot {
         
         PlayerType opponent = invert(playerType);
         
+        ++numberOfExpansions;
+        
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
             int y = cell[1];
@@ -165,6 +168,8 @@ public final class AlphaBetaSSSStarBot implements TicTacToeBot {
                                         PlayerType playerType) {
         
         PlayerType opponent = invert(playerType);
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];

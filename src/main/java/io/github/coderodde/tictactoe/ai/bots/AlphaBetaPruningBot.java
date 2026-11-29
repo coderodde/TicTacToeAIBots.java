@@ -10,7 +10,7 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 /**
  * Provides the Alpha-beta pruning implementation of the Tic Tac Toe bot.
  */
-public final class AlphaBetaPruningBot implements TicTacToeBot {
+public final class AlphaBetaPruningBot extends AbstractTicTacToeBot {
     
     @Override
     public String getAlgorithmName() {
@@ -18,11 +18,17 @@ public final class AlphaBetaPruningBot implements TicTacToeBot {
     }
     
     @Override
-    public TicTacToeBoard search(TicTacToeBoard board, 
-                                 PlayerType playerType) {
+    public Result search(TicTacToeBoard board, PlayerType playerType) {
+        
+        initCounters();
         
         if (board.checkVictory() != NONE || board.isFull()) {
-            return null; // Cannot advance, signal by returning 'null'.
+            ++numberOfLeaves;
+            
+            // Cannot advance, signal by returning 'null'.
+            return new Result(null, 
+                              numberOfLeaves,
+                              numberOfExpansions); 
         }
         
         int depth = getDepth(board);
@@ -37,6 +43,8 @@ public final class AlphaBetaPruningBot implements TicTacToeBot {
                 : Integer.MAX_VALUE;
         
         PlayerType opponent = playerType == X ? O : X;
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
@@ -71,7 +79,7 @@ public final class AlphaBetaPruningBot implements TicTacToeBot {
             }
         }
         
-        return bestMoveState;
+        return wrapResults(bestMoveState);
     }
     
     private int alphaBetaImpl(TicTacToeBoard board,
@@ -83,12 +91,16 @@ public final class AlphaBetaPruningBot implements TicTacToeBot {
         PlayerType winner = board.checkVictory();
         
         if (winner != NONE) {
+            ++numberOfLeaves;
             return evaluate(depth, winner);
         }
         
         if (depth == 0) {
+            ++numberOfLeaves;
             return 0;
         }
+        
+        ++numberOfExpansions;
         
         boolean hasLegalMove = false;
         

@@ -9,7 +9,7 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 /**
  *
  */
-public final class PVSBot implements TicTacToeBot {
+public final class PVSBot extends AbstractTicTacToeBot {
 
     private static final int INF = Integer.MAX_VALUE;
     
@@ -19,20 +19,22 @@ public final class PVSBot implements TicTacToeBot {
     }
 
     @Override
-    public TicTacToeBoard search(TicTacToeBoard board, 
-                                 PlayerType playerType) {
+    public Result search(TicTacToeBoard board, 
+                         PlayerType playerType) {
         
         if (board.checkVictory() != NONE || board.isFull()) {
-            return null; // Cannot advance, signal by returning 'null'.
+            ++numberOfLeaves;
+            // Cannot advance, signal by returning 'null':
+            return wrapResults(null);
         }
         
         int depth = getDepth(board);
         
-        return pvsRootImpl(board,
-                           depth,
-                           -INF,
-                           +INF,
-                           getColorCode(playerType));
+        return wrapResults(pvsRootImpl(board,
+                                       depth,
+                                       -INF,
+                                       +INF,
+                                       getColorCode(playerType)));
     }
     
     private TicTacToeBoard pvsRootImpl(TicTacToeBoard root,
@@ -45,6 +47,8 @@ public final class PVSBot implements TicTacToeBot {
         boolean isFirstState         = true;
         TicTacToeBoard bestMoveState = null;
         PlayerType playerType        = color == +1 ? X : O;
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
@@ -108,15 +112,19 @@ public final class PVSBot implements TicTacToeBot {
         PlayerType winner = board.checkVictory();
         
         if (winner != NONE) {
+            ++numberOfLeaves;
             return color * (winner == X ? depth + 1 : -depth - 1);
         }
         
         if (depth == 0) {
+            ++numberOfLeaves;
             return 0;
         }
         
         boolean isFirstState  = true;
         PlayerType playerType = color == +1 ? X : O;
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];

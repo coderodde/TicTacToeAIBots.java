@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * 
  */
-public final class MTDfBot implements TicTacToeBot {
+public final class MTDfBot extends AbstractTicTacToeBot {
 
     private static final int INF           = Integer.MAX_VALUE;
     private static final int INITIAL_GUESS = 0;
@@ -22,10 +22,11 @@ public final class MTDfBot implements TicTacToeBot {
             transpositionTable = new HashMap<>();
     
     @Override
-    public TicTacToeBoard search(TicTacToeBoard board, 
-                                 PlayerType playerType) {
+    public Result search(TicTacToeBoard board,
+                         PlayerType playerType) {
         
         if (board.checkVictory() != NONE || board.isFull()) {
+            ++numberOfLeaves;
             return null;
         }
         
@@ -38,10 +39,10 @@ public final class MTDfBot implements TicTacToeBot {
                          INITIAL_GUESS,
                          playerType);
         
-        return findBestMove(board,
-                            depth,
-                            value,
-                            playerType);
+        return wrapResults(findBestMove(board,
+                                        depth,
+                                        value,
+                                        playerType));
     }
     
     private int mtdf(TicTacToeBoard board,
@@ -120,6 +121,8 @@ public final class MTDfBot implements TicTacToeBot {
         
         PlayerType opponent = invert(playerType);
         
+        ++numberOfExpansions;
+        
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
             int y = cell[1];
@@ -169,6 +172,8 @@ public final class MTDfBot implements TicTacToeBot {
         
         PlayerType opponent = invert(playerType);
     
+        ++numberOfExpansions;
+        
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
             int y = cell[1];

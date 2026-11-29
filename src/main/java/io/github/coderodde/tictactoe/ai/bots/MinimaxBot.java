@@ -12,7 +12,7 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 /**
  * Provides the Alpha-beta pruning implementation of the Tic Tac Toe bot.
  */
-public final class MinimaxBot implements TicTacToeBot {
+public final class MinimaxBot extends AbstractTicTacToeBot {
     
     @Override
     public String getAlgorithmName() {
@@ -20,11 +20,14 @@ public final class MinimaxBot implements TicTacToeBot {
     }
     
     @Override
-    public TicTacToeBoard search(TicTacToeBoard board, 
-                                 PlayerType playerType) {
+    public Result search(TicTacToeBoard board, 
+                         PlayerType playerType) {
         
         if (board.checkVictory() != NONE || board.isFull()) {
-            return null; // Cannot advance, signal by returning 'null'.
+            --numberOfLeaves;
+            
+             // Cannot advance, signal by returning 'null'.
+            return wrapResults(null);
         }
         
         int depth = getDepth(board);
@@ -36,6 +39,8 @@ public final class MinimaxBot implements TicTacToeBot {
                 : Integer.MAX_VALUE;
         
         PlayerType opponent = playerType == X ? O : X;
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
@@ -62,7 +67,7 @@ public final class MinimaxBot implements TicTacToeBot {
             board.set(x, y, NONE);
         }
         
-        return bestMoveState;
+        return wrapResults(bestMoveState);
     }
     
     private int minimaxImpl(TicTacToeBoard board,
@@ -72,10 +77,12 @@ public final class MinimaxBot implements TicTacToeBot {
         PlayerType winner = board.checkVictory();
         
         if (winner != NONE) {
+            ++numberOfLeaves;
             return evaluate(depth, winner);
         }
         
         if (depth == 0) {
+            ++numberOfLeaves;
             return 0;
         }
         
@@ -86,6 +93,8 @@ public final class MinimaxBot implements TicTacToeBot {
                 : Integer.MAX_VALUE;
         
         PlayerType opponent = invert(playerType);
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];

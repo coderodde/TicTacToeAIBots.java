@@ -8,7 +8,7 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 /**
  * 
  */
-public final class NegaScoutBot implements TicTacToeBot {
+public final class NegaScoutBot extends AbstractTicTacToeBot {
 
     private static final int INF = Integer.MAX_VALUE;
     
@@ -18,20 +18,22 @@ public final class NegaScoutBot implements TicTacToeBot {
     }
 
     @Override
-    public TicTacToeBoard search(TicTacToeBoard board, 
-                                 PlayerType playerType) {
+    public Result search(TicTacToeBoard board, 
+                         PlayerType playerType) {
         
         if (board.checkVictory() != NONE || board.isFull()) {
-            return null;
+            ++numberOfLeaves;
+            
+            return wrapResults(null);
         }
         
         int depth = getDepth(board);
         
-        return negascoutRootImpl(board,
-                                 depth,
-                                 -INF,
-                                 +INF,
-                                 playerType);
+        return wrapResults(negascoutRootImpl(board,
+                                             depth,
+                                             -INF,
+                                             +INF,
+                                             playerType));
     }
     
     private TicTacToeBoard negascoutRootImpl(TicTacToeBoard root,
@@ -45,6 +47,8 @@ public final class NegaScoutBot implements TicTacToeBot {
         int b    = beta;
         
         PlayerType opponent = invert(playerType);
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
@@ -98,10 +102,12 @@ public final class NegaScoutBot implements TicTacToeBot {
         PlayerType winner = board.checkVictory();
         
         if (winner != NONE) {
+            ++numberOfLeaves;
             return winner == playerType ? depth + 1 : -depth - 1;
         }
         
         if (depth == 0) {
+            ++numberOfLeaves;
             return 0;
         }
         
@@ -109,6 +115,8 @@ public final class NegaScoutBot implements TicTacToeBot {
         int b    = beta;
         
         PlayerType opponent = invert(playerType);
+        
+        ++numberOfExpansions;
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];

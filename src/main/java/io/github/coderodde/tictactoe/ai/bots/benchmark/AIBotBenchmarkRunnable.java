@@ -7,8 +7,9 @@ import io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard;
 import static io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard.N;
 import java.util.ArrayList;
 import java.util.List;
-import io.github.coderodde.tictactoe.ai.bots.TicTacToeBot;
 import java.util.Collections;
+import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot;
+import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot.Result;
 
 /**
  * Implements the runnable for the benchmarking a particular AI bot.
@@ -17,10 +18,10 @@ final class AIBotBenchmarkRunnable implements Runnable {
     
     private static final int REPEATS = 5;
     
-    private final TicTacToeBot bot;
+    private final AbstractTicTacToeBot bot;
     private final List<TicTacToeBoard> gameHistory = new ArrayList<>(N * N);
     
-    AIBotBenchmarkRunnable(TicTacToeBot bot) {
+    AIBotBenchmarkRunnable(AbstractTicTacToeBot bot) {
         this.bot = bot;
     }
 
@@ -39,7 +40,8 @@ final class AIBotBenchmarkRunnable implements Runnable {
                     break;
                 }
 
-                board = bot.search(board, player);
+                Result result = bot.search(board, player);
+                board         = result.board();
 
                 if (board == null) {
                     break;
