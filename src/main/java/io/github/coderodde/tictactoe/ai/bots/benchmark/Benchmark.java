@@ -8,6 +8,7 @@ import io.github.coderodde.tictactoe.ai.bots.MTDfBot;
 import io.github.coderodde.tictactoe.ai.bots.MinimaxBot;
 import io.github.coderodde.tictactoe.ai.bots.NegaScoutBot;
 import io.github.coderodde.tictactoe.ai.bots.PVSBot;
+import io.github.coderodde.tictactoe.ai.bots.SSSStarBot;
 import io.github.coderodde.tictactoe.ai.bots.TicTacToeBot;
 
 /**
@@ -26,6 +27,7 @@ public final class Benchmark {
         new NegaScoutBot(),
         new PVSBot(),
         new MTDfBot(),
+        new SSSStarBot()
     };
     
     public static void main(String[] args) {

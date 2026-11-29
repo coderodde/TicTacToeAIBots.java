@@ -95,7 +95,7 @@ public final class MTDfBot implements TicTacToeBot {
             }
             
             alpha = Math.max(alpha, entry.lowerBound);
-            beta  = Math.max(beta,  entry.upperBound);
+            beta  = Math.min(beta,  entry.upperBound);
         }
         
         int originalAlpha = alpha;

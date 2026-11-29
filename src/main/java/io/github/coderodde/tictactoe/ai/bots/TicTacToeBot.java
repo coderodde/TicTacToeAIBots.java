@@ -7,7 +7,8 @@ public sealed interface TicTacToeBot permits AlphaBetaPruningBot,
                                              MinimaxBot,
                                              MTDfBot,
                                              NegaScoutBot,
-                                             PVSBot {
+                                             PVSBot,
+                                             SSSStarBot {
 
     /**
      * Returns the next move starting from {@code board}.
