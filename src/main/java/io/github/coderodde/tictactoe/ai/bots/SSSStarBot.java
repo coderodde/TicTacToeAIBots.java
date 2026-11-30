@@ -30,6 +30,8 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
     public Result search(TicTacToeBoard board,
                          PlayerType playerType) {
         
+        zeroCounters();
+        
         if (board.checkVictory() != NONE || board.isFull()) {
             ++numberOfLeaves;
             return wrapResults(null);

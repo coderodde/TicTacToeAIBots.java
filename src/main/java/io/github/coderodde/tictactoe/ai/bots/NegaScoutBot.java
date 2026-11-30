@@ -21,6 +21,8 @@ public final class NegaScoutBot extends AbstractTicTacToeBot {
     public Result search(TicTacToeBoard board, 
                          PlayerType playerType) {
         
+        zeroCounters();
+        
         if (board.checkVictory() != NONE || board.isFull()) {
             ++numberOfLeaves;
             

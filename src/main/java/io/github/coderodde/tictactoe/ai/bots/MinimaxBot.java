@@ -1,6 +1,5 @@
 package io.github.coderodde.tictactoe.ai.bots;
 
-import static io.github.coderodde.tictactoe.ai.bots.Misc.DEPTH;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.evaluate;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.getDepth;
@@ -23,8 +22,10 @@ public final class MinimaxBot extends AbstractTicTacToeBot {
     public Result search(TicTacToeBoard board, 
                          PlayerType playerType) {
         
+        zeroCounters();
+        
         if (board.checkVictory() != NONE || board.isFull()) {
-            --numberOfLeaves;
+            ++numberOfLeaves;
             
              // Cannot advance, signal by returning 'null'.
             return wrapResults(null);

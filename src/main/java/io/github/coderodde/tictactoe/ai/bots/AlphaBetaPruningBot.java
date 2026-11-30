@@ -20,7 +20,7 @@ public final class AlphaBetaPruningBot extends AbstractTicTacToeBot {
     @Override
     public Result search(TicTacToeBoard board, PlayerType playerType) {
         
-        initCounters();
+        zeroCounters();
         
         if (board.checkVictory() != NONE || board.isFull()) {
             ++numberOfLeaves;

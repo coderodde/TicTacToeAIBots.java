@@ -34,7 +34,7 @@ public abstract class AbstractTicTacToeBot {
                                       int numberOfExpansions,
                                       int numberOfLeaves) {}
     
-    protected void initCounters() {
+    protected void zeroCounters() {
         numberOfExpansions = 0;
         numberOfLeaves     = 0;
     }

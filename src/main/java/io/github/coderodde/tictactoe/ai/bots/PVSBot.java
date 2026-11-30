@@ -22,6 +22,8 @@ public final class PVSBot extends AbstractTicTacToeBot {
     public Result search(TicTacToeBoard board, 
                          PlayerType playerType) {
         
+        zeroCounters();
+        
         if (board.checkVictory() != NONE || board.isFull()) {
             ++numberOfLeaves;
             // Cannot advance, signal by returning 'null':
