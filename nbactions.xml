@@ -10,7 +10,7 @@
                 <goal>org.codehaus.mojo:exec-maven-plugin:3.6.3:exec</goal>
             </goals>
             <properties>
-                <exec.vmArgs></exec.vmArgs>
+                <exec.vmArgs>--sun-misc-unsafe-memory-access=allow -Djdk.attach.allowAttachSelf=true -XX:+EnableDynamicAgentLoading</exec.vmArgs>
                 <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
                 <exec.appArgs></exec.appArgs>
                 <exec.mainClass>io.github.coderodde.tictactoe.ai.bots.benchmark.Benchmark</exec.mainClass>
@@ -27,7 +27,7 @@
                 <goal>org.codehaus.mojo:exec-maven-plugin:3.6.3:exec</goal>
             </goals>
             <properties>
-                <exec.vmArgs>-agentlib:jdwp=transport=dt_socket,server=n,address=${jpda.address}</exec.vmArgs>
+                <exec.vmArgs>--sun-misc-unsafe-memory-access=allow -Djdk.attach.allowAttachSelf=true -XX:+EnableDynamicAgentLoading -agentlib:jdwp=transport=dt_socket,server=n,address=${jpda.address}</exec.vmArgs>
                 <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
                 <exec.appArgs></exec.appArgs>
                 <exec.mainClass>io.github.coderodde.tictactoe.ai.bots.benchmark.Benchmark</exec.mainClass>
@@ -45,7 +45,7 @@
                 <goal>org.codehaus.mojo:exec-maven-plugin:3.6.3:exec</goal>
             </goals>
             <properties>
-                <exec.vmArgs></exec.vmArgs>
+                <exec.vmArgs>--sun-misc-unsafe-memory-access=allow -Djdk.attach.allowAttachSelf=true -XX:+EnableDynamicAgentLoading</exec.vmArgs>
                 <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
                 <exec.mainClass>io.github.coderodde.tictactoe.ai.bots.benchmark.Benchmark</exec.mainClass>
                 <exec.executable>java</exec.executable>

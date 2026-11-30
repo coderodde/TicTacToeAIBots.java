@@ -1,0 +1,58 @@
+package io.github.coderodde.tictactoe.ai.bots;
+
+import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
+import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
+import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public abstract class AbstractTicTacToeBotTest {
+    
+    protected final AbstractTicTacToeBot bot;
+    
+    public AbstractTicTacToeBotTest(AbstractTicTacToeBot bot) {
+        this.bot = bot;
+    }
+
+    @Test
+    public void firstMove() {
+        TicTacToeBoard board = new TicTacToeBoard();
+        
+        board = bot.search(board, O).board();
+        
+        TicTacToeBoard expectedBoard = new TicTacToeBoard();
+        
+        expectedBoard.set(1, 1, O);
+        
+        assertEquals(expectedBoard, board);
+    }
+    
+    @Test
+    public void lastMove() {
+        TicTacToeBoard board = new TicTacToeBoard();
+        
+        // OXX
+        // OO.
+        // XOX
+        
+        board.set(0, 0, O);
+        board.set(1, 0, X);
+        board.set(2, 0, X);
+        
+        board.set(0, 1, O);
+        board.set(1, 1, O);
+        board.set(2, 1, NONE);
+        
+        board.set(0, 2, X);
+        board.set(1, 2, O);
+        board.set(2, 2, X);
+        
+        TicTacToeBoard expectedBoard = new TicTacToeBoard(board);
+        
+        expectedBoard.set(2, 1, O);
+        
+        board = bot.search(board, O).board();
+        
+        assertEquals(expectedBoard, board);
+    }
+}

@@ -12,6 +12,7 @@ import io.github.coderodde.tictactoe.ai.bots.PVSBot;
 import io.github.coderodde.tictactoe.ai.bots.SSSStarBot;
 import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot;
 import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot.Result;
+import org.openjdk.jol.info.GraphLayout;
 
 /**
  * This class runs a benchmark over all implemented Tic Tac Toe AI bots.
@@ -74,6 +75,11 @@ public final class Benchmark {
             System.out.println(
                 "AI bots produce the same game: %b."
                     .formatted(gameHistoriesAreSame(benchmarkRunnables)));
+            
+            System.out.println();
+            System.out.println("=== Space consuption statistics ===");
+            
+            printSpaceStatistics();
             
             System.out.println();
             System.out.println("=== Search statistics ===");
@@ -211,5 +217,34 @@ public final class Benchmark {
         
     private static int getIntStringLength(int i) {
         return Integer.toString(i).length();
+    }
+
+    private static void printSpaceStatistics() {
+        long[] sizes     = new long[BOTS.length];
+        long largestSize = 0L;
+        
+        for (int i = 0; i < sizes.length; ++i) {
+            long size = GraphLayout.parseInstance(BOTS[i]).totalSize();
+        
+            largestSize = Math.max(largestSize, size);
+            sizes[i]    = size;
+        }
+        
+        int bytesFieldMaxLength = Long.toString(largestSize).length();
+        
+        String format = "%" 
+                      + getLongestAlgorithmNameLength() 
+                      + "s: %"
+                      + bytesFieldMaxLength
+                      + "d%n";
+        
+        for (int i = 0; i < BOTS.length; ++i) {
+            AbstractTicTacToeBot bot = BOTS[i];
+            
+            System.out.print(
+                format.formatted(bot.getAlgorithmName(),
+                                 sizes[i]));
+            
+        }
     }
 }
