@@ -27,34 +27,46 @@ public final class MTDfBot extends AbstractTicTacToeBot {
         
         if (board.checkVictory() != NONE || board.isFull()) {
             ++numberOfLeaves;
-            return null;
+            return wrapResults(null);
         }
         
         transpositionTable.clear();
         
-        int depth = getDepth(board);
+        int[] expansionCounter = new int[1];
+        int[] leafCounter      = new int[1];
+        int depth              = getDepth(board);
         
         int value = mtdf(board,
                          depth,
                          INITIAL_GUESS,
-                         playerType);
+                         playerType,
+                         expansionCounter,
+                         leafCounter);
         
-        return wrapResults(findBestMove(board,
-                                        depth,
-                                        value,
-                                        playerType,
-                                        transpositionTable));
+        TicTacToeBoard bestMove = findBestMove(board,
+                                               depth,
+                                               value,
+                                               playerType,
+                                               transpositionTable,
+                                               expansionCounter,
+                                               leafCounter);
+        
+        numberOfExpansions += expansionCounter[0];
+        numberOfLeaves     += leafCounter[0];
+        
+        return wrapResults(bestMove);
     }
     
     private int mtdf(TicTacToeBoard board,
                      int depth,
                      int firstGuess,
-                     PlayerType playerType) {
+                     PlayerType playerType,
+                     int[] expansionCounter,
+                     int[] leafCounter) {
         
         int g = firstGuess;
         int lowerBound = -INF;
         int upperBound = +INF;
-        int[] expansionCounter = new int[1];
         
         while (lowerBound < upperBound) {
             int beta = g == lowerBound ? g + 1 : g;
@@ -65,7 +77,8 @@ public final class MTDfBot extends AbstractTicTacToeBot {
                                     beta,
                                     playerType,
                                     transpositionTable,
-                                    expansionCounter);
+                                    expansionCounter,
+                                    leafCounter);
             
             numberOfExpansions += expansionCounter[0];
             
@@ -74,8 +87,6 @@ public final class MTDfBot extends AbstractTicTacToeBot {
             } else {
                 lowerBound = g;
             }
-            
-            expansionCounter[0] = 0;
         }
         
         return g;

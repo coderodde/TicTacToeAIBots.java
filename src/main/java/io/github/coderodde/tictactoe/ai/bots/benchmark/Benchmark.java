@@ -184,8 +184,8 @@ public final class Benchmark {
             System.out.println(
                 format.formatted(
                     bot.getAlgorithmName(), 
-                    result.numberOfLeaves(), 
-                    result.numberOfExpansions()));
+                    result.numberOfExpansions(),
+                    result.numberOfLeaves()));
         }
     }
             

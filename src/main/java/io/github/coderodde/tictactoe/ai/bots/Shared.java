@@ -24,7 +24,8 @@ final class Shared {
             int            beta,
             PlayerType     playerType,
             Map<Integer, TranspositionTableEntry> transpositionTable,
-            int[]          numberOfExpansions) {
+            int[]          numberOfExpansions,
+            int[]          numberOfLeaves) {
         
         int key = computeKey(board, playerType);
         
@@ -54,6 +55,8 @@ final class Shared {
         PlayerType winner = board.checkVictory();
         
         if (winner != NONE) {
+            ++numberOfLeaves[0];
+            
             int value = winner == playerType 
                       ? +depth + 1 
                       : -depth - 1;
@@ -64,6 +67,8 @@ final class Shared {
         }
         
         if (depth == 0) {
+            ++numberOfLeaves[0];
+            
             storeExactValue(key, 0, transpositionTable);
             return 0;
         }
@@ -90,7 +95,8 @@ final class Shared {
                                              -alpha, 
                                              opponent,
                                              transpositionTable,
-                                             numberOfExpansions);
+                                             numberOfExpansions,
+                                             numberOfLeaves);
             board.set(x, y, NONE);
             
             bestValue = Math.max(bestValue, score);
@@ -161,10 +167,13 @@ final class Shared {
             int depth,
             int value,
             PlayerType playerType,
-            Map<Integer, TranspositionTableEntry> transpositionTable) {
+            Map<Integer, TranspositionTableEntry> transpositionTable,
+            int[] numberOfExpansions,
+            int[] numberOfLeaves) {
         
         PlayerType opponent = invert(playerType);
-        int[] expansionCounter = new int[1];
+        
+        ++numberOfExpansions[0];
         
         for (int[] cell : MOVE_ORDER) {
             int x = cell[0];
@@ -182,7 +191,8 @@ final class Shared {
                                              -value + 1,
                                              opponent,
                                              transpositionTable,
-                                             expansionCounter);
+                                             numberOfExpansions,
+                                             numberOfLeaves);
             if (score >= value) {
                 TicTacToeBoard result = new TicTacToeBoard(board);
                 

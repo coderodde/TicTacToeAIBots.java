@@ -38,40 +38,49 @@ public final class AlphaBetaSSSStarBot extends AbstractTicTacToeBot {
         
         transpositionTable.clear();
         
-        int depth = getDepth(board);
+        int[] expansionCounter = new int[1];
+        int[] leafCounter      = new int[1];
+        int depth              = getDepth(board);
         
         int value = alphaBetaSSSStar(board,
                                      depth,
-                                     playerType);
+                                     playerType,
+                                     expansionCounter,
+                                     leafCounter);
         
-        return wrapResults(findBestMove(board,
-                                        depth,
-                                        value,
-                                        playerType,
-                                        transpositionTable));
+        TicTacToeBoard bestMove = findBestMove(board,
+                                               depth,
+                                               value,
+                                               playerType,
+                                               transpositionTable,
+                                               expansionCounter,
+                                               leafCounter);
+        
+        numberOfExpansions += expansionCounter[0];
+        numberOfLeaves     += leafCounter[0];
+        
+        return wrapResults(bestMove);
     }
     
     private int alphaBetaSSSStar(TicTacToeBoard board,
                                  int depth,
-                                 PlayerType playerType) {
+                                 PlayerType playerType,
+                                 int[] expansionCounter,
+                                 int[] leafCounter) {
         int g = INF;
         int gamma;
-        int[] expansionCounter = new int[1];
         
         do {
             gamma = g;
             
             g = Shared.alphaBetaWithMemory(board,
-                                    depth,
-                                    gamma - 1,
-                                    gamma,
-                                    playerType,
-                                    transpositionTable,
-                                    expansionCounter);
-            
-            numberOfExpansions += expansionCounter[0];
-            
-            expansionCounter[0] = 0;
+                                           depth,
+                                           gamma - 1,
+                                           gamma,
+                                           playerType,
+                                           transpositionTable,
+                                           expansionCounter,
+                                           leafCounter);
         } while (g != gamma);
         
         return g;
