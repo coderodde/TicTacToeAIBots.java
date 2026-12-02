@@ -7,17 +7,28 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 
 /**
- *
+ * Implements the 
+ * <a href="https://en.wikipedia.org/wiki/Principal_variation_search">Principal Variation Search</a>
+ * algorithm for game tree search.
  */
 public final class PVSBot extends AbstractTicTacToeBot {
 
+    /**
+     * The infinity sentinel.
+     */
     private static final int INF = Integer.MAX_VALUE;
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getAlgorithmName() {
         return "Principal Variation Search";
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Result search(TicTacToeBoard board, 
                          PlayerType playerType) {
@@ -39,6 +50,17 @@ public final class PVSBot extends AbstractTicTacToeBot {
                                        getColorCode(playerType)));
     }
     
+    /**
+     * Implements the <b>top-most</b> move in a game tree.
+     * 
+     * @param root  the root board.
+     * @param depth the current depth.
+     * @param alpha the alpha score.
+     * @param beta  the beta score.
+     * @param color the player color.
+     * 
+     * @return the best move.
+     */
     private TicTacToeBoard pvsRootImpl(TicTacToeBoard root,
                                        int depth,
                                        int alpha,
@@ -105,6 +127,17 @@ public final class PVSBot extends AbstractTicTacToeBot {
         return bestMoveState;
     }
     
+    /**
+     * Implements a move in a game tree.
+     * 
+     * @param root  the root board.
+     * @param depth the current depth.
+     * @param alpha the alpha score.
+     * @param beta  the beta score.
+     * @param color the player color.
+     * 
+     * @return the best move score.
+     */
     private int pvsImpl(TicTacToeBoard board,
                         int depth,
                         int alpha,

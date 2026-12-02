@@ -9,16 +9,38 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 
+ * Implements the <a href="https://web.cecs.pdx.edu/~bart/cs510games-summer2002/papers/mtdf.pdf?utm_source=chatgpt.com">MTD(f)</a> 
+ * game tree search algorithm.
  */
 public final class MTDfBot extends AbstractTicTacToeBot {
 
+    /**
+     * The infinity sentinel.
+     */
     private static final int INF           = Integer.MAX_VALUE;
+    
+    /**
+     * The initial value guess.
+     */
     private static final int INITIAL_GUESS = 0;
     
+    /**
+     * The transposition table.
+     */
     private final Map<Integer, TranspositionTableEntry> 
             transpositionTable = new HashMap<>();
     
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getAlgorithmName() {
+        return "MTD(f)";
+    }
+    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Result search(TicTacToeBoard board,
                          PlayerType playerType) {
@@ -57,6 +79,18 @@ public final class MTDfBot extends AbstractTicTacToeBot {
         return wrapResults(bestMove);
     }
     
+    /**
+     * The main driver of MTD(f).
+     * 
+     * @param board            the starting board.
+     * @param depth            the current depth.
+     * @param firstGuess       the initial guess.
+     * @param playerType       the type of the player taking turn.
+     * @param expansionCounter the counter of expansions.
+     * @param leafCounter      the counter of leaves.
+     * 
+     * @return the best computed value.
+     */
     private int mtdf(TicTacToeBoard board,
                      int depth,
                      int firstGuess,
@@ -80,8 +114,6 @@ public final class MTDfBot extends AbstractTicTacToeBot {
                                     expansionCounter,
                                     leafCounter);
             
-            numberOfExpansions += expansionCounter[0];
-            
             if (g < beta) {
                 upperBound = g;
             } else {
@@ -90,10 +122,5 @@ public final class MTDfBot extends AbstractTicTacToeBot {
         }
         
         return g;
-    }
-    
-    @Override
-    public String getAlgorithmName() {
-        return "MTD(f)";
     }
 }

@@ -8,20 +8,32 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- *
+ * Implements the <i>Alpha-beta SSS*</i> game tree search algorithm.
  */
 public final class AlphaBetaSSSStarBot extends AbstractTicTacToeBot {
     
+    /**
+     * The infinity sentinel.
+     */
     private static final int INF = Integer.MAX_VALUE;
 
+    /**
+     * The transposition table.
+     */
     private final Map<Integer, TranspositionTableEntry> transpositionTable = 
           new HashMap<>();
     
+    /**
+     * {@inheritDoc} 
+     */
     @Override
     public String getAlgorithmName() {
         return "AB-SSS*";
     }
     
+    /**
+     * {@inheritDoc} 
+     */
     @Override
     public Result search(TicTacToeBoard board,
                          PlayerType playerType) {
@@ -59,6 +71,18 @@ public final class AlphaBetaSSSStarBot extends AbstractTicTacToeBot {
         return wrapResults(bestMove);
     }
     
+
+    /**
+     * The main search driver.
+     * 
+     * @param board            the starting board.
+     * @param depth            the current depth.
+     * @param playerType       the type of the player making move.
+     * @param expansionCounter the number of expansions so far.
+     * @param leafCounter      the number of leaves so far.
+     * 
+     * @return the best computed value. 
+     */
     private int alphaBetaSSSStar(TicTacToeBoard board,
                                  int depth,
                                  PlayerType playerType,

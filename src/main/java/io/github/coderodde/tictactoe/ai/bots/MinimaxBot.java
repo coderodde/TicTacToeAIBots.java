@@ -9,15 +9,22 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 
 /**
- * Provides the Alpha-beta pruning implementation of the Tic Tac Toe bot.
+ * Implements the <a href="https://en.wikipedia.org/wiki/Minimax">Minimax</a>
+ * game tree search algorithm.
  */
 public final class MinimaxBot extends AbstractTicTacToeBot {
     
+    /**
+     * {@inheritDoc} 
+     */
     @Override
     public String getAlgorithmName() {
         return "Minimax";
     }
     
+    /**
+     * {@inheritDoc} 
+     */
     @Override
     public Result search(TicTacToeBoard board, 
                          PlayerType playerType) {
@@ -71,6 +78,15 @@ public final class MinimaxBot extends AbstractTicTacToeBot {
         return wrapResults(bestMoveState);
     }
     
+    /**
+     * Implements the move in the game tree downwards towards leaves.
+     * 
+     * @param board      the current board.
+     * @param depth      the current depth.
+     * @param playerType the type of the player making the move.
+     * 
+     * @return the best move score.
+     */
     private int minimaxImpl(TicTacToeBoard board,
                             int depth,
                             PlayerType playerType) {

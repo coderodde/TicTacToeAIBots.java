@@ -8,15 +8,22 @@ import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
 
 /**
- * Provides the Alpha-beta pruning implementation of the Tic Tac Toe bot.
+ * Implements the
+ * <a href="https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning">Alpha-beta pruning</a>.
  */
 public final class AlphaBetaPruningBot extends AbstractTicTacToeBot {
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getAlgorithmName() {
         return "Alpha-beta pruning";
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Result search(TicTacToeBoard board, PlayerType playerType) {
         

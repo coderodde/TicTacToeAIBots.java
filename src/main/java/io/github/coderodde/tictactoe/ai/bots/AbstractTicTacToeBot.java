@@ -5,7 +5,14 @@ package io.github.coderodde.tictactoe.ai.bots;
  */
 public abstract class AbstractTicTacToeBot {
 
+    /**
+     * The number of expansions.
+     */
     protected int numberOfExpansions;
+    
+    /**
+     * The number of leaves encountered.
+     */
     protected int numberOfLeaves;
     
     /**
@@ -34,11 +41,21 @@ public abstract class AbstractTicTacToeBot {
                                       int numberOfExpansions,
                                       int numberOfLeaves) {}
     
+    /**
+     * Sets both the counters to zero.
+     */
     protected void zeroCounters() {
         numberOfExpansions = 0;
         numberOfLeaves     = 0;
     }
     
+    /**
+     * Wraps the expansion and leaf counters with the input board.
+     * 
+     * @param board the board to wrap into the result object.
+     * 
+     * @return the result object.
+     */
     protected Result wrapResults(TicTacToeBoard board) {
         return new Result(board, 
                           numberOfExpansions, 

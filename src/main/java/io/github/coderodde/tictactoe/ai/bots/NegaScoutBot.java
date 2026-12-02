@@ -6,17 +6,27 @@ import static io.github.coderodde.tictactoe.ai.bots.Misc.invert;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 
 /**
- * 
+ * Implements the <a href="https://chessprogramming.org/NegaScout">NegaScout</a>
+ * game tree search algorithm.
  */
 public final class NegaScoutBot extends AbstractTicTacToeBot {
 
+    /**
+     * The infinity sentinel.
+     */
     private static final int INF = Integer.MAX_VALUE;
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getAlgorithmName() {
         return "NegaScout";
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Result search(TicTacToeBoard board, 
                          PlayerType playerType) {
@@ -38,6 +48,17 @@ public final class NegaScoutBot extends AbstractTicTacToeBot {
                                              playerType));
     }
     
+    /**
+     * Implements the <b>top-most</b> move in a game tree.
+     * 
+     * @param root       the root board.
+     * @param depth      the current depth.
+     * @param alpha      the alpha score.
+     * @param beta       the beta score.
+     * @param playerType the player making a move.
+     * 
+     * @return the best move.
+     */
     private TicTacToeBoard negascoutRootImpl(TicTacToeBoard root,
                                              int depth,
                                              int alpha,
@@ -95,6 +116,17 @@ public final class NegaScoutBot extends AbstractTicTacToeBot {
         return bestMoveState;
     }
     
+    /**
+     * Performs a step down the game tree starting from the {@code board}.
+     * 
+     * @param board      the source board.
+     * @param depth      the current depth.
+     * @param alpha      the alpha score.
+     * @param beta       the beta score.
+     * @param playerType the player making the move.
+     * 
+     * @return the best score.
+     */
     private int negascoutImpl(TicTacToeBoard board,
                               int depth,
                               int alpha,

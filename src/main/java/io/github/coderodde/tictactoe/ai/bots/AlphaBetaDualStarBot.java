@@ -9,20 +9,33 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 
+ * Implements the game tree search algorithm
+ * <a href="https://liacs.leidenuniv.nl/~plaata1/papers/csn.pdf?utm_source=chatgpt.com#page=5">AB-DUAL*</a>.
  */
 public final class AlphaBetaDualStarBot extends AbstractTicTacToeBot {
 
+    /**
+     * Infinity sentinel.
+     */
     private static final int INF = Integer.MAX_VALUE;
     
+    /**
+     * The transposition table.
+     */
     private final Map<Integer, TranspositionTableEntry> transpositionTable = 
           new HashMap<>();
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getAlgorithmName() {
         return "Alpha-beta Dual*";
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Result search(TicTacToeBoard board,
                          PlayerType playerType) {
@@ -59,6 +72,17 @@ public final class AlphaBetaDualStarBot extends AbstractTicTacToeBot {
         return wrapResults(bestMove);
     }
 
+    /**
+     * The main search driver.
+     * 
+     * @param board            the starting board.
+     * @param depth            the current depth.
+     * @param playerType       the type of the player making move.
+     * @param expansionCounter the number of expansions so far.
+     * @param leafCounter      the number of leaves so far.
+     * 
+     * @return the best computed value.
+     */
     private int alphaBetaDualStar(TicTacToeBoard board,
                                   int depth,
                                   PlayerType playerType,

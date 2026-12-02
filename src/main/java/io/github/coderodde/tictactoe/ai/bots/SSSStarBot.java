@@ -10,7 +10,8 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 /**
- * 
+ * Implements the <a href="https://en.wikipedia.org/wiki/SSS*">SSS*</a> game
+ * tree search algorithm.
  */
 public final class SSSStarBot extends AbstractTicTacToeBot {
     
