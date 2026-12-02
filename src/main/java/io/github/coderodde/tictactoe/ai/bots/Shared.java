@@ -9,14 +9,30 @@ import static io.github.coderodde.tictactoe.ai.bots.TicTacToeBoard.N;
 import java.util.Map;
 
 /**
- *
+ * Contains some code and declaration that are shared among some bots.
  */
 final class Shared {
     
+    /**
+     * The infinity sentinel.
+     */
     private static final int INF = Integer.MAX_VALUE;
    
     private Shared() {}
     
+    /**
+     * Runs Alpha-beta with transposition table.
+     * 
+     * @param board              the source board.
+     * @param depth              the current depth.
+     * @param alpha              the alpha score.
+     * @param beta               the beta score.
+     * @param playerType         the type of the player making a move.
+     * @param transpositionTable the transposition table.
+     * @param numberOfExpansions the number of expansions.
+     * @param numberOfLeaves     the number of leaves.
+     * @return 
+     */
     static int alphaBetaWithMemory(
             TicTacToeBoard board,
             int            depth,
@@ -124,7 +140,14 @@ final class Shared {
         return bestValue;
     }
     
-    
+    /**
+     * Computes an integer key out of an input board.
+     * 
+     * @param board      the board to convert into an integer key.
+     * @param playerType the type of the player.
+     * 
+     * @return the integer encoding both the board and the player type.
+     */
     private static int computeKey(TicTacToeBoard board,
                                   PlayerType playerType) {
         int key = 0;
@@ -147,6 +170,13 @@ final class Shared {
         return (key << 1) | (playerType == X ? 0 : 1);
     }
     
+    /**
+     * Stores the key/value pair into the transposition table.
+     * 
+     * @param key                the key.
+     * @param value              the value.
+     * @param transpositionTable the transposition table.
+     */
     private static void storeExactValue(
             int key,
             int value,
@@ -162,6 +192,19 @@ final class Shared {
         entry.upperBound = value;
     }
     
+    /**
+     * Restores the best move.
+     * 
+     * @param board
+     * @param depth
+     * @param value
+     * @param playerType
+     * @param transpositionTable the transposition table.
+     * @param numberOfExpansions
+     * @param numberOfLeaves
+     * 
+     * @return the board immediately after the best move was made.
+     */
     static TicTacToeBoard findBestMove(
             TicTacToeBoard board,
             int depth,

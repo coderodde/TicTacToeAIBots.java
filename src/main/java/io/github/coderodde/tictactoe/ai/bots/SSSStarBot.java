@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.PriorityQueue;
+import java.util.Queue;
 
 /**
  * Implements the <a href="https://en.wikipedia.org/wiki/SSS*">SSS*</a> game
@@ -15,18 +16,37 @@ import java.util.PriorityQueue;
  */
 public final class SSSStarBot extends AbstractTicTacToeBot {
     
+    /**
+     * The infinity sentinel.
+     */
     private static final int INF = Integer.MAX_VALUE;
 
+    /**
+     * The node status.
+     */
     private enum Status {
+        /**
+         * Denotes that the node is not finished.
+         */
         LIVE,
+        
+        /**
+         * Denotes that the node is ready.
+         */
         SOLVED;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getAlgorithmName() {
         return "SSS*";
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Result search(TicTacToeBoard board,
                          PlayerType playerType) {
@@ -56,9 +76,17 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
         return wrapResults(root.bestChild.board);
     }
     
+    /**
+     * The main computation routine.
+     * 
+     * @param root             the node representing the starting board.
+     * @param maximizingPlayer the player type that aims to maximize.
+     * @return 
+     */
     private int sssStar(Node root,
                         PlayerType maximizingPlayer) {
-        PriorityQueue<Entry> open = new PriorityQueue<>(ENTRY_COMPARATOR);
+        
+        Queue<Entry> open = new PriorityQueue<>(ENTRY_COMPARATOR);
         
         open.add(new Entry(root, Status.LIVE, INF));
         
@@ -140,6 +168,10 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
             "OPEN exhausted before solving the root.");
     }
     
+    /**
+     * Generates the children of {@code node} if not already generated.
+     * @param node 
+     */
     private void generateChildren(Node node) {
         if (node.children != null) {
             return;
@@ -183,7 +215,7 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
         }
     }
     
-    private static void purgeDescendants(PriorityQueue<Entry> open,
+    private static void purgeDescendants(Queue<Entry> open,
                                          Node ancestor) {
         
         open.removeIf(entry -> isDescending(entry.node, ancestor));
