@@ -4,9 +4,7 @@ import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.getDepth;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.invert;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
-import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
@@ -63,8 +61,7 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
                              playerType,
                              true,
                              getDepth(board),
-                             0,
-                             0);
+                             0L);
         
         sssStar(root, playerType);
         
@@ -96,6 +93,10 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
             Node node = entry.node;
             int merit = entry.merit;
             
+            if (isObsolete(node)) {
+                continue;
+            }
+            
             // Termination condition:
             if (node == root && entry.status == Status.SOLVED) {
                 return merit;
@@ -115,18 +116,22 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
                                        Math.min(merit, value)));
                 } else if (node.maximizing) {
                     // Rule 6: Expand all children of a LIVE MAX node:
-                    generateChildren(node);
+                    ++numberOfExpansions;
                     
-                    for (Node child : node.children) {
-                        open.add(new Entry(child, Status.LIVE, merit));
+                    Node child;
+                    
+                    while ((child = generateNextChild(node)) != null) {
+                        open.add(new Entry(child,
+                                           Status.LIVE,
+                                           merit));
                     }
                 } else {
                     // Rule 5: Expand only the first child of a LIVE MIN node:
-                    generateChildren(node);
+                    ++numberOfExpansions;
                     
-                    Node firstChild = node.children.get(0);
+                    Node child = generateNextChild(node);
                     
-                    open.add(new Entry(firstChild,
+                    open.add(new Entry(child,
                                        Status.LIVE,
                                        merit));
                 }
@@ -137,25 +142,21 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
                 if (parent.maximizing) {
                     // Rule 1: A SOLVED child of a MAX node solves its parent:
                     parent.bestChild = node;
-                    purgeDescendants(open, parent);
+                    parent.closed    = true;
                     
                     open.add(new Entry(parent, 
                                        Status.SOLVED, 
                                        merit));
                 } else {
-                    int nextSiblingIndex = node.siblingIndex + 1;
+                    // Rule 2: Generate the next sibling lazily:
+                    Node nextSibling = generateNextChild(parent);
                     
-                    if (nextSiblingIndex < parent.children.size()) {
-                        // Rule 2: Search the neext sibling:
-                        Node nextSibling = 
-                            parent.children.get(nextSiblingIndex);
-                        
+                    if (nextSibling != null) {
                         open.add(new Entry(nextSibling,
-                                           Status.LIVE, 
+                                           Status.LIVE,
                                            merit));
                     } else {
-                        // Rule 3: All necessary children of this MIN node have
-                        // been processed:
+                        // Rule 3: Solve the MIN parent:
                         open.add(new Entry(parent,
                                            Status.SOLVED,
                                            merit));
@@ -169,69 +170,72 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
     }
     
     /**
-     * Generates the children of {@code node} if not already generated.
-     * @param node 
+     * Generates the next legal child of the input node.
+     * 
+     * @param node the parent node.
+     * 
+     * @return the next child or {@code null} if exhausted.
      */
-    private void generateChildren(Node node) {
-        if (node.children != null) {
-            return;
-        }
-        
-        ++numberOfExpansions;
-        
-        node.children = new ArrayList<>(node.depth);
-        
-        PlayerType opponent = invert(node.playerType);
-        
-        for (int[] cell : MOVE_ORDER) {
-            int x = cell[0];
-            int y = cell[1];
+    private static Node generateNextChild(Node node) {
+        while (node.nextMoveIndex < MOVE_ORDER.length) {
+            int moveIndex = node.nextMoveIndex++;
+            
+            int x = MOVE_ORDER[moveIndex][0];
+            int y = MOVE_ORDER[moveIndex][1];
             
             if (node.board.get(x, y) != NONE) {
                 continue;
             }
-            
+        
             TicTacToeBoard childBoard = new TicTacToeBoard(node.board);
             
             childBoard.set(x, y, node.playerType);
             
-            int siblingIndex = node.children.size();
-            
             long childPath = 
-                node.path | 
-                ((long) (siblingIndex + 1) << (4 * (node.depth - 1)));
+                    node.path |
+                    ((long) (moveIndex + 1) << (4 * (node.depth - 1)));
             
-            Node child = new Node(
-                    childBoard,
-                    node,
-                    opponent,
-                    !node.maximizing,
-                    node.depth - 1,
-                    siblingIndex,
-                    childPath
-            );
-            
-            node.children.add(child);
-        }
-    }
-    
-    private static void purgeDescendants(Queue<Entry> open,
-                                         Node ancestor) {
-        
-        open.removeIf(entry -> isDescending(entry.node, ancestor));
-    }
-    
-    private static boolean isDescending(Node node,
-                                        Node ancestor) {
-        if (node.depth >= ancestor.depth) {
-            return false;
+            return new Node(childBoard,
+                            node,
+                            invert(node.playerType),
+                            !node.maximizing,
+                            node.depth - 1,
+                            childPath);
         }
         
-        long mask = -1L << (4 * ancestor.depth);
-        
-        return (node.path & mask) == ancestor.path;
+        return null;
     }
     
+    /**
+     * Checks whether a node belongs to a discarded subtree.
+     * 
+     * @param node the node to check.
+     * 
+     * @return {@code true} if an ancestor has been closed.
+     */
+    private static boolean isObsolete(Node node) {
+        Node ancestor = node.parent;
+        
+        while (ancestor != null) {
+            if (ancestor.closed) {
+                return true;
+            }
+            
+            ancestor = ancestor.parent;
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Evaluates a terminal node.
+     * 
+     * @param node             the terminal node.
+     * @param winner           the winning player.
+     * @param maximizingPlayer the maximizing player.
+     * 
+     * @return the terminal evaluation.
+     */
     private int evaluate(Node node,
                          PlayerType winner,
                          PlayerType maximizingPlayer) {
@@ -253,9 +257,9 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
         PlayerType     playerType;
         boolean        maximizing;
         int            depth;
-        int            siblingIndex;
         long           path;
-        List<Node>     children;
+        int            nextMoveIndex;
+        boolean        closed;
         Node           bestChild;
         
         Node(TicTacToeBoard board,
@@ -263,7 +267,6 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
              PlayerType playerType,
              boolean  maximizing,
              int depth,
-             int siblingIndex,
              long path) {
             
             this.board        = board;
@@ -271,7 +274,6 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
             this.playerType   = playerType;
             this.maximizing   = maximizing;
             this.depth        = depth;
-            this.siblingIndex = siblingIndex;
             this.path         = path;
         }
     }
@@ -289,7 +291,13 @@ public final class SSSStarBot extends AbstractTicTacToeBot {
     }
     
     private static final Comparator<Entry> ENTRY_COMPARATOR = 
-            Comparator.comparingInt((Entry e) -> e.merit)
-                      .reversed()
-                      .thenComparing(e -> e.node.path);
+        (e1, e2) -> {
+            int cmp = Integer.compare(e2.merit, e1.merit);
+
+            if (cmp != 0) {
+                return cmp;
+            }
+
+            return Long.compare(e1.node.path, e2.node.path);
+        };
 }

@@ -195,13 +195,13 @@ final class Shared {
     /**
      * Restores the best move.
      * 
-     * @param board
-     * @param depth
-     * @param value
-     * @param playerType
+     * @param board              the source board.
+     * @param depth              the search depth.
+     * @param value              the best value.
+     * @param playerType         the player type.
      * @param transpositionTable the transposition table.
-     * @param numberOfExpansions
-     * @param numberOfLeaves
+     * @param numberOfExpansions the number of expansions.
+     * @param numberOfLeaves     the number of leaves.
      * 
      * @return the board immediately after the best move was made.
      */

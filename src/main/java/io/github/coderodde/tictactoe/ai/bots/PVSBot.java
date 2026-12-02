@@ -130,7 +130,7 @@ public final class PVSBot extends AbstractTicTacToeBot {
     /**
      * Implements a move in a game tree.
      * 
-     * @param root  the root board.
+     * @param board the root board.
      * @param depth the current depth.
      * @param alpha the alpha score.
      * @param beta  the beta score.
