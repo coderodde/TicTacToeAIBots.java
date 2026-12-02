@@ -12,6 +12,7 @@ import io.github.coderodde.tictactoe.ai.bots.PVSBot;
 import io.github.coderodde.tictactoe.ai.bots.SSSStarBot;
 import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot;
 import io.github.coderodde.tictactoe.ai.bots.AbstractTicTacToeBot.Result;
+import io.github.coderodde.tictactoe.ai.bots.AlphaBetaDualStarBot;
 import org.openjdk.jol.info.GraphLayout;
 
 /**
@@ -31,7 +32,8 @@ public final class Benchmark {
         new PVSBot(),
         new MTDfBot(),
         new SSSStarBot(),
-        new AlphaBetaSSSStarBot()
+        new AlphaBetaSSSStarBot(),
+        new AlphaBetaDualStarBot(),
     };
     
     public static void main(String[] args) {

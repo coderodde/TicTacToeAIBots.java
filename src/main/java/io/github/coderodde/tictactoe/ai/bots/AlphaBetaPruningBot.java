@@ -26,9 +26,7 @@ public final class AlphaBetaPruningBot extends AbstractTicTacToeBot {
             ++numberOfLeaves;
             
             // Cannot advance, signal by returning 'null'.
-            return new Result(null, 
-                              numberOfLeaves,
-                              numberOfExpansions); 
+            return wrapResults(null); 
         }
         
         int depth = getDepth(board);

@@ -1,10 +1,7 @@
 package io.github.coderodde.tictactoe.ai.bots;
 
-import static io.github.coderodde.tictactoe.ai.bots.Misc.MOVE_ORDER;
 import static io.github.coderodde.tictactoe.ai.bots.Misc.getDepth;
-import static io.github.coderodde.tictactoe.ai.bots.Misc.invert;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
-import static io.github.coderodde.tictactoe.ai.bots.Shared.alphaBetaWithMemory;
 import io.github.coderodde.tictactoe.ai.bots.Shared.TranspositionTableEntry;
 import static io.github.coderodde.tictactoe.ai.bots.Shared.findBestMove;
 import java.util.HashMap;
