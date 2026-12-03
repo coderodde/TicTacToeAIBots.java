@@ -3,19 +3,28 @@ package io.github.coderodde.tictactoe.ai.bots;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.NONE;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.O;
 import static io.github.coderodde.tictactoe.ai.bots.PlayerType.X;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
-public abstract class AbstractTicTacToeBotTest {
+public class TicTacToeBotTest {
     
-    protected final AbstractTicTacToeBot bot;
-    
-    public AbstractTicTacToeBotTest(AbstractTicTacToeBot bot) {
-        this.bot = bot;
+    static Stream<AbstractTicTacToeBot> bots() {
+        return Stream.of(new AlphaBetaDualStarBot(),
+                         new AlphaBetaPruningBot(),
+                         new AlphaBetaSSSStarBot(),
+                         new MTDfBot(),
+                         new MinimaxBot(),
+                         new NegaScoutBot(),
+                         new PVSBot(),
+                         new SSSStarBot());
     }
 
-    @Test
-    public void firstMove() {
+    @ParameterizedTest
+    @MethodSource("bots")
+    public void firstMove(AbstractTicTacToeBot bot) {
         TicTacToeBoard board = new TicTacToeBoard();
         
         board = bot.search(board, O).board();
@@ -27,8 +36,9 @@ public abstract class AbstractTicTacToeBotTest {
         assertEquals(expectedBoard, board);
     }
     
-    @Test
-    public void lastMove() {
+    @ParameterizedTest
+    @MethodSource("bots")
+    public void lastMove(AbstractTicTacToeBot bot) {
         TicTacToeBoard board = new TicTacToeBoard();
         
         // OXX
